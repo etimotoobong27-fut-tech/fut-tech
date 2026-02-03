@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fut-Tech Global — Digital Innovation & Solutions</title>
+<meta name="description" content="Fut-Tech Global — international technology company delivering software, AI, cloud, cybersecurity, training and digital transformation services worldwide.">
+
+<style>
+/* -------------------------
+   Reset & Base
+--------------------------*/
+:root{
+  --accent:#4db8ff;
+  --bg:#f4f6fa;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  transition:background .35s,color .35s;
+  scroll-behavior:smooth;
+}
+
+/* Dark mode */
+body.dark{
+  --bg:#0f1117;
+  --card:#0f1720;
+  --text:#e6eef8;
+  --muted:#9aa6b2;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Utilities */
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.center{text-align:center}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#000;font-weight:700;text-decoration:none}
+.small{font-size:.9rem;color:var(--muted)}
+
+/* Header */
+.header{
+  position:sticky;top:0;background:linear-gradient(180deg, rgba(10,26,45,.95), rgba(10,26,45,.90));
+  color:#fff;z-index:1200;padding:12px 0;backdrop-filter: blur(6px);
+}
+.header .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.4px}
+.nav{display:flex;gap:18px;align-items:center}
+.nav a{color:#dfe9f6;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+.nav a.active, .nav a:hover{background:rgba(255,255,255,0.03);color:var(--accent)}
+.controls{display:flex;gap:8px;align-items:center}
+
+/* Hero */
+.hero{
+  padding:84px 0 40px;background:
+  radial-gradient(1200px 400px at 10% 0%, rgba(77,184,255,.06), transparent 6%),
+  radial-gradient(800px 300px at 90% 100%, rgba(77,184,255,.04), transparent 6%),
+  var(--bg);
+}
+.hero-grid{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.hero-left{flex:1;min-width:320px}
+.h-title{font-size:2.4rem;margin:0 0 12px;line-height:1.06}
+.h-lead{color:var(--muted);margin-bottom:20px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{flex:1;min-width:300px;border-radius:14px;padding:24px;background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.95));box-shadow:0 10px 30px rgba(5,10,25,.06);}
+
+/* Cards */
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(10,20,30,.05)}
+.card h3{margin:0 0 8px}
+
+/* Sections */
+.section{padding:60px 0}
+.section h2{font-size:1.6rem;margin-bottom:14px}
+.lead{color:var(--muted);max-width:900px;margin:0 auto 24px;text-align:center}
+
+/* MV boxes */
+.mv-grid{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.mv{min-width:260px;flex:1;padding:22px;border-radius:12px;background:var(--card);box-shadow:0 8px 24px rgba(8,12,20,.04);text-align:center}
+
+/* Values grid */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+
+/* Timeline */
+.timeline{position:relative;padding-top:20px}
+.timeline::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:4px;height:100%;background:linear-gradient(180deg,var(--accent), rgba(77,184,255,.25));border-radius:4px}
+.t-item{width:46%;background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(8,12,20,.04);margin:20px 0;clear:both}
+.t-left{float:left;text-align:left}
+.t-right{float:right;text-align:right}
+@media(max-width:880px){.timeline::before{display:none}.t-item{width:100%;float:none;text-align:left}}
+
+/* Services */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+/* Portfolio */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.project{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);cursor:pointer}
+.project .p-body{padding:18px}
+.p-figure{height:160px;background:linear-gradient(135deg,var(--accent), rgba(77,184,255,.12));display:flex;align-items:center;justify-content:center;color:#002233;font-weight:800}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.person{border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 8px 20px rgba(8,12,20,.05);cursor:pointer}
+.person .avatar{height:160px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* Offices & partners */
+.offices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.partners{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.partner{width:110px;height:54px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.price{padding:18px;border-radius:12px;background:var(--card);box-shadow:0 10px 30px rgba(5,10,20,.06);text-align:center}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+@media(max-width:960px){.contact-grid{grid-template-columns:1fr}}
+
+/* Footer */
+.footer{padding:28px 0;background:#071027;color:#cfe6ff;text-align:center;margin-top:36px;border-top:1px solid rgba(255,255,255,.04)}
+
+/* Language selector */
+.lang{padding:8px;border-radius:8px;background:rgba(255,255,255,0.04);color:#fff;font-weight:600}
+
+/* Small responsive tweaks */
+@media(max-width:760px){.h-title{font-size:1.6rem}.header .nav{display:none}.hero{padding:40px 0}}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" role="banner" aria-label="Main header">
+  <div class="container">
+    <div style="display:flex;gap:16px;align-items:center">
+      <div class="logo" aria-hidden="true">Fut-Tech Global</div>
+      <div class="small" style="color:#bcd9ff">International Digital Innovation</div>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Primary navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#team">Team</a>
+      <a href="#academy">Academy</a>
+      <a href="#contact">Contact</a>
+      <div class="controls" style="margin-left:8px">
+        <select id="lang" class="lang" aria-label="Language selector">
+          <option value="en">🌐 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="de">🇩🇪 Deutsch</option>
+        </select>
+        <button id="dm" class="btn" style="background:transparent;border:1px solid rgba(255,255,255,.06);color:#fff;padding:8px 12px;border-radius:10px">Dark</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="home" class="hero" role="main">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <h1 class="h-title">Digital transformation for a connected world</h1>
+      <p class="h-lead">Fut-Tech Global partners with enterprises and governments to design, build and securely operate disruptive technology — AI, cloud, cybersecurity, and digital experience at scale.</p>
+
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Get a Proposal</a>
+        <a style="align-self:center;color:var(--muted);text-decoration:none" href="#solutions">See Solutions →</a>
+      </div>
+
+      <div style="margin-top:18px;color:var(--muted);font-size:.95rem">
+        Trusted by enterprises across sectors • Offices in 5 regions • Academy training globally
+      </div>
+    </div>
+
+    <div class="hero-visual card" aria-hidden="true">
+      <!-- Simple SVG / visual stat -->
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+        <div style="flex:1">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="width:56px;height:56px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800">AI</div>
+            <div>
+              <div style="font-weight:700">AI & Automation</div>
+              <div class="small">Scalable models & MLOps</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <div style="width:56px;height:56px;border-radius:12px;background:#ffd89b;display:flex;align-items:center;justify-content:center;font-weight:700">☁</div>
+            <div>
+              <div style="font-weight:700">Cloud & DevOps</div>
+              <div class="small">Secure, resilient platforms</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="width:160px;text-align:center">
+          <div style="font-size:1.8rem;font-weight:800">+3K</div>
+          <div class="small">Professionals Trained</div>
+          <div style="height:18px"></div>
+          <div style="font-size:1.8rem;font-weight:800">10+</div>
+          <div class="small">Countries Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ABOUT -->
+<section id="about" class="section" aria-labelledby="about-h">
+  <div class="container center">
+    <h2 id="about-h">About Fut-Tech Global</h2>
+    <p class="lead">We are a global technology partner delivering enterprise-grade software, AI, cloud, cybersecurity, and training services. Our mission is to help organizations accelerate innovation while maintaining security, reliability, and measurable impact.</p>
+  </div>
+
+  <div class="container mv-grid" aria-hidden="false">
+    <div class="mv">
+      <h3>Our Mission</h3>
+      <p class="small">To empower businesses and governments with future-ready digital systems that increase efficiency, reduce risk, and create sustainable value.</p>
+    </div>
+    <div class="mv">
+      <h3>Our Vision</h3>
+      <p class="small">To be recognized as a leading global technology institution that shapes digital transformation across industries.</p>
+    </div>
+    <div class="mv">
+      <h3>Our Approach</h3>
+      <p class="small">Human-centered design, rigorous engineering practices, and outcome-focused delivery — across borders and cultures.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" aria-labelledby="values-h">
+  <div class="container center">
+    <h2 id="values-h">Core Values</h2>
+    <p class="lead">Innovation, integrity and impact guide our work. We partner transparently and deliver with measurable outcomes.</p>
+
+    <div class="values" style="margin-top:18px">
+      <div class="card center"><h3>Innovation</h3><p class="small">Exploring new technology frontiers responsibly.</p></div>
+      <div class="card center"><h3>Excellence</h3><p class="small">Delivering reliable, production-grade solutions.</p></div>
+      <div class="card center"><h3>Integrity</h3><p class="small">Trust, accountability and ethics in technology.</p></div>
+      <div class="card center"><h3>Impact</h3><p class="small">Creating measurable social and business value.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section" aria-labelledby="services-h">
+  <div class="container center">
+    <h2 id="services-h">Our Services</h2>
+    <p class="lead">Full lifecycle services for organizations that need secure, scalable digital transformation.</p>
+
+    <div class="services-grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Custom Software</h3>
+        <p class="small">Bespoke, scalable software systems, microservices, APIs, and platform engineering.</p>
+      </div>
+      <div class="card">
+        <h3>AI & Data</h3>
+        <p class="small">MLOps, model development, data engineering, and ethical AI practices.</p>
+      </div>
+      <div class="card">
+        <h3>Cloud & Infrastructure</h3>
+        <p class="small">Cloud migration, SRE, cost optimization and multi-cloud architectures.</p>
+      </div>
+      <div class="card">
+        <h3>Cybersecurity</h3>
+        <p class="small">Risk assessments, secure development, incident readiness and managed security services.</p>
+      </div>
+      <div class="card">
+        <h3>Digital Experience</h3>
+        <p class="small">UX research, product design, branding, and accessible web/mobile experiences.</p>
+      </div>
+      <div class="card">
+        <h3>Corporate Training</h3>
+        <p class="small">Skills development, bootcamps, and accredited training through Fut-Tech Academy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS / PORTFOLIO -->
+<section id="solutions" class="section" aria-labelledby="solutions-h">
+  <div class="container center">
+    <h2 id="solutions-h">Solutions & Portfolio</h2>
+    <p class="lead">Selected projects that highlight our technical depth and cross-industry experience.</p>
+
+    <div class="projects" style="margin-top:20px">
+      <div class="project" data-project='{"title":"Smart City Platform","desc":"Real-time data platform for municipal operations.","role":"Platform & IoT","img":""}'>
+        <div class="p-figure">SMART CITY</div>
+        <div class="p-body">
+          <strong>Smart City Platform</strong>
+          <div class="small">Platform & IoT</div>
+        </div>
+      </div>
+
+      <div class="project" data-project='{"title":"Banking Modernization","desc":"Cloud native core banking migration.","role":"Cloud & Security","img":""}'>
+        <div class="p-figure">BANK</div>
+        <div class="p-body">
+          <strong>Banking Modernization</strong>
+          <div class="small">Cloud & Security</div>
+        </div>
+      </div>
+
+      <div class="project" data-project='{"title":"Retail AI Suite","desc":"Computer vision and recommendation models.","role":"AI & ML","img":""}'>
+        <div class="p-figure">RETAIL</div>
+        <div class="p-body">
+          <strong>Retail AI Suite</strong>
+          <div class="small">AI & ML</div>
+        </div>
+      </div>
+
+      <div class="project" data-project='{"title":"National Training Program","desc":"Skills training for 3,000+ participants.","role":"Academy","img":""}'>
+        <div class="p-figure">ACADEMY</div>
+        <div class="p-body">
+          <strong>National Training Program</strong>
+          <div class="small">Academy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section" aria-labelledby="team-h">
+  <div class="container center">
+    <h2 id="team-h">Leadership & Experts</h2>
+    <p class="lead">Multi-disciplinary leaders spanning engineering, design, research and operations.</p>
+
+    <div class="team-grid" style="margin-top:18px">
+      <div class="person" data-person='{"name":"Future Etim","role":"Global CEO","bio":"Future leads Fut-Tech’s global strategy and partnerships, focusing on sustainable growth and cross-border innovation."}'>
+        <div class="avatar" style="background:linear-gradient(90deg,var(--accent), rgba(77,184,255,.14));height:160px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">J.C</div>
+        <div style="padding:12px"><strong>Future Etim</strong><div class="small">Global CEO</div></div>
+      </div>
+
+      <div class="person" data-person='{"name":"Dr. Sophia Martinez","role":"CINO","bio":"Sophia heads research and advanced technologies including AI labs and partnerships with research institutions."}'>
+        <div class="avatar" style="background:linear-gradient(90deg,#ffd89b, rgba(255,216,123,.12));height:160px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">S.M</div>
+        <div style="padding:12px"><strong>Dr. Sophia Martinez</strong><div class="small">Chief Innovation Officer</div></div>
+      </div>
+
+      <div class="person" data-person='{"name":"David Nakamura","role":"Head of Creative","bio":"David is responsible for global brand, product design and UX systems across Fut-Tech portfolios."}'>
+        <div class="avatar" style="background:linear-gradient(90deg,#c7f9cc, rgba(103,214,142,.12));height:160px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">D.N</div>
+        <div style="padding:12px"><strong>David Nakamura</strong><div class="small">Head of Creative</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY / TRAINING -->
+<section id="academy" class="section" aria-labelledby="academy-h">
+  <div class="container center">
+    <h2 id="academy-h">Fut-Tech Academy</h2>
+    <p class="lead">Short courses, bootcamps and corporate training programs — delivered online and in-person across our global hubs.</p>
+
+    <div class="row" style="margin-top:18px;justify-content:center">
+      <div class="card" style="max-width:680px">
+        <h3>Corporate Programs</h3>
+        <p class="small">Tailored programs in cloud engineering, MLOps, secure software development, and product leadership. We partner with HR and L&D teams to upskill workforces quickly and measurably.</p>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <a class="btn" href="#contact">Request a Pilot</a>
+          <a class="small" href="#team" style="align-self:center">Meet our instructors →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES & PARTNERS -->
+<section class="section" aria-labelledby="offices-h">
+  <div class="container center">
+    <h2 id="offices-h">Global Offices & Partners</h2>
+    <p class="lead">Strategic locations and validated technology partners to deliver at scale.</p>
+
+    <div class="offices" style="margin-top:18px">
+      <div class="card office"><strong>London, UK</strong><div class="small">Europe HQ</div></div>
+      <div class="card office"><strong>Toronto, CA</strong><div class="small">North America</div></div>
+      <div class="card office"><strong>Lagos, NG</strong><div class="small">Africa Innovation Hub</div></div>
+      <div class="card office"><strong>Dubai, UAE</strong><div class="small">Middle East</div></div>
+      <div class="card office"><strong>Tokyo, JP</strong><div class="small">Asia-Pacific</div></div>
+    </div>
+
+    <div class="partners" style="margin-top:20px">
+      <div class="partner">Cloud Partner</div>
+      <div class="partner">Security Partner</div>
+      <div class="partner">AI Partner</div>
+      <div class="partner">Training Partner</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" aria-labelledby="pricing-h">
+  <div class="container center">
+    <h2 id="pricing-h">Engagement & Pricing (Example)</h2>
+    <p class="lead">Flexible models designed for pilots, fixed-scope engagements, and long-term partnerships.</p>
+
+    <div class="pricing" style="margin-top:18px">
+      <div class="price">
+        <h3>Pilot</h3>
+        <div style="font-weight:800;font-size:1.4rem">Custom</div>
+        <div class="small">Short-term proof of value (4–8 weeks)</div>
+      </div>
+      <div class="price">
+        <h3>Engage</h3>
+        <div style="font-weight:800;font-size:1.4rem">Monthly</div>
+        <div class="small">Team as a Service (dedicated squads)</div>
+      </div>
+      <div class="price">
+        <h3>Transform</h3>
+        <div style="font-weight:800;font-size:1.4rem">Program</div>
+        <div class="small">Multi-year digital transformation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" aria-labelledby="contact-h" style="padding-bottom:80px">
+  <div class="container">
+    <h2 id="contact-h" class="center">Contact & Request</h2>
+    <p class="lead center">Tell us about your challenge and we'll propose an approach, timeline and pilot plan.</p>
+
+    <div class="contact-grid" style="margin-top:18px">
+      <form id="contactForm" class="card" style="display:flex;flex-direction:column;gap:12px" aria-label="Contact form">
+        <label>
+          <span class="small">Company / Name</span>
+          <input name="name" required placeholder="Organisation or full name" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,.06)">
+        </label>
+
+        <label>
+          <span class="small">Work Email</span>
+          <input name="email" type="email" required placeholder="you@company.com" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,.06)">
+        </label>
+
+        <label>
+          <span class="small">Message</span>
+          <textarea name="message" rows="6" placeholder="Brief description of project, timeline and budget (optional)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,.06)"></textarea>
+        </label>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" type="submit">Send Request</button>
+          <a class="small" id="mailto-fallback" href="futtech15@gmail.com">Or email us</a>
+        </div>
+
+        <div id="formStatus" class="small" aria-live="polite"></div>
+      </form>
+
+      <aside class="card" style="height:100%;padding:18px">
+        <h3>Offices</h3>
+        <p class="small">London • Toronto • Lagos • Dubai • Tokyo</p>
+        <div style="height:12px"></div>
+        <h3>General Inquiries</h3>
+        <p class="small">hello@fut-tech.global</p>
+        <div style="height:12px"></div>
+        <h3>Press & Partnerships</h3>
+        <p class="small">partnerships@fut-tech.global</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <strong>Fut-Tech Global</strong> — 2025. All rights reserved.</div>
+      <div class="small">Privacy • Terms • Modern corporate digital experience</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div id="modal" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.6);z-index:1400;padding:20px">
+  <div id="modalCard" style="max-width:760px;width:100%;background:var(--card);padding:20px;border-radius:12px;position:relative">
+    <button id="modalClose" aria-label="Close modal" style="position:absolute;right:14px;top:14px;border:none;background:transparent;font-size:22px">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ===== Small single-file app interactions ===== */
+
+/* dark mode toggle + remember */
+const dmBtn = document.getElementById('dm');
+const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
+if(localStorage.getItem('ft-dark') === '1' || (localStorage.getItem('ft-dark') === null && prefersDark)){
+  document.body.classList.add('dark'); dmBtn.textContent = 'Light';
+}
+dmBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('ft-dark', isDark ? '1' : '0');
+  dmBtn.textContent = isDark ? 'Light' : 'Dark';
+});
+
+/* language selection: this is a placeholder; we show a tiny note */
+document.getElementById('lang').addEventListener('change', (e)=>{
+  const lang = e.target.value;
+  // For demo: show a small toast-like message
+  const note = document.createElement('div');
+  note.textContent = `Language switched to ${e.target.options[e.target.selectedIndex].text}`;
+  Object.assign(note.style,{position:'fixed',right:'18px',bottom:'18px',background:'rgba(0,0,0,.7)',color:'#fff',padding:'10px 14px',borderRadius:'8px',zIndex:2000});
+  document.body.appendChild(note);
+  setTimeout(()=>note.remove(),2200);
+});
+
+/* reveal on scroll */
+const revealables = document.querySelectorAll('.section, .card, .project, .person, .mv, .values, .team-grid');
+function onScroll(){
+  revealables.forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 80) el.style.opacity = 1, el.style.transform = 'translateY(0)';
+    else el.style.opacity = .9, el.style.transform = 'translateY(12px)';
+  });
+}
+document.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* Modals for projects & team */
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(html){
+  modalContent.innerHTML = html;
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+document.querySelectorAll('.project').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    const data = JSON.parse(p.getAttribute('data-project'));
+    openModal(`<h2>${data.title}</h2><p style="color:var(--muted)">${data.role}</p><p>${data.desc}</p><div style="height:12px"></div><button class="btn" id="pmContact">Contact about this project</button>`);
+    document.getElementById('pmContact').addEventListener('click', ()=>{
+      closeModal();
+      document.querySelector('a[href="#contact"]').scrollIntoView({behavior:'smooth'});
+    });
+  });
+});
+
+document.querySelectorAll('.person').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    const data = JSON.parse(p.getAttribute('data-person'));
+    openModal(`<h2>${data.name}</h2><p style="color:var(--muted)">${data.role}</p><p>${data.bio}</p><div style="height:12px"></div><a class="btn" href="mailto:hello@fut-tech.global?subject=Contact%20${encodeURIComponent(data.name)}">Email ${data.name.split(' ')[0]}</a>`);
+  });
+});
+
+/* contact form - mailto fallback + fake submission (since no backend) */
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+const mailto = document.getElementById('mailto-fallback');
+
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const fd = new FormData(form);
+  const name = fd.get('name') || 'Enquiry';
+  const email = fd.get('email') || '';
+  const message = fd.get('message') || '';
+  const subject = encodeURIComponent('Fut-Tech Global — Contact Request from ' + name);
+  const body = encodeURIComponent(`Name/Org: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+  const mail = `mailto:hello@fut-tech.global?subject=${subject}&body=${body}`;
+  mailto.href = mail; // set fallback
+
+  // Simulate sending and show success
+  status.textContent = 'Preparing message...';
+  setTimeout(()=>{
+    status.textContent = 'Your request is ready. Opening email client...';
+    window.location.href = mail; // open user's email client
+    setTimeout(()=>status.textContent = 'If your email client did not open, please email hello@fut-tech.global', 1800);
+  },700);
+});
+
+/* Accessibility: focus outlines on keyboard nav */
+document.body.addEventListener('keydown', (e)=>{
+  if(e.key === 'Tab') document.documentElement.style.scrollBehavior='smooth';
+});
+
+/* tiny helper: mark nav active on scroll */
+const navLinks = document.querySelectorAll('.nav a');
+const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href')));
+function markNav(){
+  let idx = sections.findIndex(s => s && s.getBoundingClientRect().top > 120) - 1;
+  if(idx < 0) idx = sections.length - 1;
+  navLinks.forEach((a,i)=> a.classList.toggle('active', i === idx));
+}
+window.addEventListener('scroll', markNav, {passive:true});
+markNav();
+
+</script>
+
+</body>
+</html>
